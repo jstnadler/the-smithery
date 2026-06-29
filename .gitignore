@@ -1,0 +1,14 @@
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.idea/
+.vscode/
+
+# Never ship secrets or live business data
+.env
+*.env
+*.key
+*.pem
+secrets/

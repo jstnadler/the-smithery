@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Smithery — Don't hire one AI. Run a guild.</title>
+<meta name="description" content="The Smithery is a guild of specialized, autonomous AI agents — each owning a domain, coordinated by a gateway, watched by a live dashboard, grounded by memory, and held in check by hard safety rails.">
+<style>
+  :root{
+    --bg:#0b0d12; --bg2:#11141c; --card:#161a24; --line:#232938;
+    --ink:#eef1f7; --muted:#9aa3b5; --faint:#6b7488;
+    --gold:#f5a623; --gold2:#ffcf6b; --ember:#ff7a3c; --steel:#4a90e2;
+    --teal:#00b8d4; --lime:#84cc16;
+    --maxw:1100px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--ink);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--gold2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  h1,h2,h3{line-height:1.15;letter-spacing:-.02em;font-weight:800}
+
+  /* ---- HERO ---- */
+  .hero{
+    position:relative; overflow:hidden;
+    background:
+      radial-gradient(900px 500px at 75% -10%, rgba(245,166,35,.18), transparent 60%),
+      radial-gradient(700px 400px at 10% 10%, rgba(74,144,226,.12), transparent 60%),
+      linear-gradient(180deg,#0b0d12,#0e1016);
+    border-bottom:1px solid var(--line);
+  }
+  .hero .wrap{padding-top:90px;padding-bottom:90px}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    border:1px solid var(--line);background:rgba(255,255,255,.03);
+    color:var(--muted);font-size:13px;font-weight:600;
+    padding:6px 14px;border-radius:999px;margin-bottom:28px;
+  }
+  .badge .dot{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime)}
+  .hero h1{font-size:clamp(38px,6vw,68px);max-width:14ch}
+  .hero h1 .accent{
+    background:linear-gradient(90deg,var(--gold),var(--ember));
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  }
+  .lede{font-size:clamp(17px,2.2vw,21px);color:var(--muted);max-width:62ch;margin-top:24px}
+  .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:38px}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;
+    padding:13px 24px;border-radius:11px;font-weight:700;font-size:15px;border:1px solid transparent;
+  }
+  .btn-primary{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#23170a;box-shadow:0 8px 30px rgba(245,166,35,.25)}
+  .btn-primary:hover{text-decoration:none;transform:translateY(-1px)}
+  .btn-ghost{border-color:var(--line);color:var(--ink);background:rgba(255,255,255,.02)}
+  .btn-ghost:hover{text-decoration:none;border-color:#39414f}
+
+  .stats{display:flex;gap:40px;flex-wrap:wrap;margin-top:56px}
+  .stat .n{font-size:34px;font-weight:800;color:var(--gold2)}
+  .stat .l{font-size:13px;color:var(--faint);text-transform:uppercase;letter-spacing:.08em;margin-top:2px}
+
+  /* ---- SECTIONS ---- */
+  section{padding:84px 0;border-bottom:1px solid var(--line)}
+  .eyebrow{color:var(--gold);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.12em;margin-bottom:14px}
+  .sec-h{font-size:clamp(28px,4vw,42px);max-width:20ch}
+  .sec-sub{color:var(--muted);font-size:18px;max-width:65ch;margin-top:16px}
+
+  /* compare table */
+  .cmp{width:100%;border-collapse:collapse;margin-top:40px;font-size:15px}
+  .cmp th,.cmp td{padding:15px 18px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
+  .cmp thead th{border-top:none;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+  .cmp thead th:nth-child(1){color:var(--faint)}
+  .cmp thead th:nth-child(2){color:var(--gold2)}
+  .cmp td:first-child{color:var(--muted)}
+  .cmp tbody tr:hover{background:rgba(255,255,255,.02)}
+  .cmp td:last-child{color:var(--ink);font-weight:500}
+
+  /* pillars */
+  .grid{display:grid;gap:20px;margin-top:48px}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .card{
+    background:linear-gradient(180deg,var(--card),var(--bg2));
+    border:1px solid var(--line);border-radius:16px;padding:26px;
+    transition:border-color .2s,transform .2s;
+  }
+  .card:hover{border-color:#39414f;transform:translateY(-2px)}
+  .card .ico{font-size:26px;margin-bottom:14px}
+  .card h3{font-size:19px;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:15px}
+  .card .num{font-size:13px;color:var(--gold);font-weight:700;letter-spacing:.1em}
+
+  /* roster */
+  .roster{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:44px}
+  .agent{
+    display:flex;gap:14px;align-items:flex-start;
+    background:var(--bg2);border:1px solid var(--line);border-radius:13px;padding:18px 20px;
+  }
+  .agent .chip{
+    flex:0 0 auto;width:11px;height:11px;border-radius:50%;margin-top:6px;
+  }
+  .agent .nm{font-weight:700;font-size:16px}
+  .agent .ds{color:var(--muted);font-size:14px;margin-top:2px}
+  .agent.meta{grid-column:1/-1;background:linear-gradient(90deg,rgba(245,166,35,.10),rgba(255,122,60,.05));border-color:rgba(245,166,35,.3)}
+
+  /* flow */
+  .flow{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px;counter-reset:step}
+  .step{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:24px;position:relative}
+  .step::before{
+    counter-increment:step;content:counter(step);
+    position:absolute;top:-14px;left:22px;width:30px;height:30px;border-radius:50%;
+    background:linear-gradient(180deg,var(--gold2),var(--gold));color:#23170a;
+    display:grid;place-items:center;font-weight:800;font-size:14px;
+  }
+  .step h3{font-size:16px;margin:10px 0 8px}
+  .step p{color:var(--muted);font-size:14px}
+
+  .quote{
+    margin-top:44px;border-left:3px solid var(--gold);padding:6px 0 6px 24px;
+    color:var(--ink);font-size:18px;font-style:italic;max-width:70ch;
+  }
+  .quote span{color:var(--faint);font-style:normal;font-size:14px;display:block;margin-top:10px}
+
+  /* final cta */
+  .final{background:
+      radial-gradient(700px 360px at 50% 0%, rgba(245,166,35,.16), transparent 60%),
+      var(--bg);text-align:center;border-bottom:none}
+  .final h2{font-size:clamp(30px,5vw,48px);max-width:18ch;margin:0 auto}
+  .final p{color:var(--muted);font-size:18px;max-width:55ch;margin:18px auto 0}
+  .final .cta{justify-content:center}
+
+  footer{padding:40px 0;color:var(--faint);font-size:13px;text-align:center}
+  .anvil{font-size:15px}
+
+  @media(max-width:820px){
+    .g3,.g2,.flow,.roster{grid-template-columns:1fr}
+    .stats{gap:28px}
+    .cmp thead{display:none}
+    .cmp td{display:block;border-top:none;padding:4px 0}
+    .cmp tbody tr{display:block;border-top:1px solid var(--line);padding:14px 0}
+    .cmp td:first-child{color:var(--faint);font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+    .cmp td:first-child::before{content:"✕ "}
+    .cmp td:last-child::before{content:"✓ ";color:var(--lime)}
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <div class="badge"><span class="dot"></span> Running in production · 11 agents</div>
+    <h1>Don't hire one AI.<br><span class="accent">Run a guild.</span></h1>
+    <p class="lede">The Smithery is a team of specialized, autonomous AI agents — each one owning a real business domain, coordinated by a central gateway, watched over by a live operations dashboard, grounded by persistent memory, and held in check by hard safety rails.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#pillars">🔨 See how it works</a>
+      <a class="btn btn-ghost" href="#guild">Meet the guild</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">11</div><div class="l">Specialist agents</div></div>
+      <div class="stat"><div class="n">1</div><div class="l">Gateway orchestrator</div></div>
+      <div class="stat"><div class="n">75+</div><div class="l">Live dashboards</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">Ungated destructive writes</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- PROBLEM / COMPARE -->
+<section id="why">
+  <div class="wrap">
+    <div class="eyebrow">The shift</div>
+    <h2 class="sec-h">Most teams bolt on a chatbot. We built an org chart.</h2>
+    <p class="sec-sub">A single general-purpose assistant knows a little about everything and owns nothing. The Smithery is the opposite bet: a team of specialists with a dispatcher, a shared memory, and an auditor — a system that ships real work and remembers what it learned.</p>
+    <table class="cmp">
+      <thead><tr><th>One general chatbot</th><th>The Smithery — a guild</th></tr></thead>
+      <tbody>
+        <tr><td>Knows a little about everything, owns nothing</td><td>11 specialists, each owns a domain end-to-end</td></tr>
+        <tr><td>Forgets between sessions</td><td>Persistent, typed memory per agent</td></tr>
+        <tr><td>You orchestrate it by hand, every time</td><td>A gateway dispatches and routes work automatically</td></tr>
+        <tr><td>No record of what it did</td><td>Live Mission Control + an outbox audit trail</td></tr>
+        <tr><td>Will happily do the destructive thing</td><td>Human-gated bulk changes + protected-item refuse-lists</td></tr>
+        <tr><td>Scope creep and self-contradiction</td><td>A canonical standard + a self-auditing agent enforce it</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- PILLARS -->
+<section id="pillars">
+  <div class="wrap">
+    <div class="eyebrow">Five pillars</div>
+    <h2 class="sec-h">What makes it powerful</h2>
+    <p class="sec-sub">No single component is exotic. The power is in the composition.</p>
+    <div class="grid g3">
+      <div class="card">
+        <div class="ico">⚒️</div>
+        <div class="num">01</div>
+        <h3>Specialists, not generalists</h3>
+        <p>Each agent owns a domain no other agent touches. Clear lanes mean no collisions and no diluted expertise — exactly one writer per surface.</p>
+      </div>
+      <div class="card">
+        <div class="ico">🛰️</div>
+        <div class="num">02</div>
+        <h3>A gateway that orchestrates</h3>
+        <p>Tasks are dispatched, handed off agent-to-agent through a structured inbox/outbox contract, recovered if interrupted, and routed through multi-stage workflows.</p>
+      </div>
+      <div class="card">
+        <div class="ico">📡</div>
+        <div class="num">03</div>
+        <h3>Mission Control</h3>
+        <p>A live dashboard of every agent's status, pending approvals, and open incidents. The human stays in the loop without reading a single inbox.</p>
+      </div>
+      <div class="card">
+        <div class="ico">🧠</div>
+        <div class="num">04</div>
+        <h3>Persistent memory</h3>
+        <p>Typed memory — who you are, what you corrected, what's in flight, where things live — carried across every future session and verified against reality before use.</p>
+      </div>
+      <div class="card">
+        <div class="ico">🛡️</div>
+        <div class="num">05</div>
+        <h3>Safety by design</h3>
+        <p>Irreversible actions are gated. Protected items sit on an explicit refuse-list. Bulk changes need a verified sample and a human's yes.</p>
+      </div>
+      <div class="card" style="background:linear-gradient(180deg,rgba(245,166,35,.12),rgba(255,122,60,.05));border-color:rgba(245,166,35,.3)">
+        <div class="ico">🔍</div>
+        <div class="num">+1</div>
+        <h3>It audits itself</h3>
+        <p>A meta-agent reviews every other agent against a canonical standard — finding overlaps, gaps, and prompt drift. The guild keeps its own quality up.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THE GUILD -->
+<section id="guild">
+  <div class="wrap">
+    <div class="eyebrow">The roster</div>
+    <h2 class="sec-h">Eleven Smiths, one craft each</h2>
+    <p class="sec-sub">Named for crafts, scoped like a real org. When two agents' domains touch, the acting agent consults — it never assumes or duplicates the work.</p>
+    <div class="roster">
+      <div class="agent"><span class="chip" style="background:#7ED321"></span><div><div class="nm">Shopkeeper</div><div class="ds">Store ops: promotions, discounts, inventory, publish state</div></div></div>
+      <div class="agent"><span class="chip" style="background:#9013FE"></span><div><div class="nm">ThemeSmith</div><div class="ds">Storefront engineering: templates, CSS, JS, UI/UX, accessibility</div></div></div>
+      <div class="agent"><span class="chip" style="background:#4A90E2"></span><div><div class="nm">DataOps</div><div class="ds">Analytics &amp; data pipeline, KPI dashboards, data quality</div></div></div>
+      <div class="agent"><span class="chip" style="background:#E8743B"></span><div><div class="nm">AssetSmith</div><div class="ds">Product imagery, packaging rollover, image publishing</div></div></div>
+      <div class="agent"><span class="chip" style="background:#D0021B"></span><div><div class="nm">AdSmith</div><div class="ds">Paid advertising: Google &amp; Meta campaigns, budgets, copy</div></div></div>
+      <div class="agent"><span class="chip" style="background:#00B8D4"></span><div><div class="nm">CatalogSmith</div><div class="ds">Product information: schemas, taxonomy, copy, SEO, nutrition</div></div></div>
+      <div class="agent"><span class="chip" style="background:#a0522d"></span><div><div class="nm">BrewSmith</div><div class="ds">Editorial site webmaster: articles, SEO, organic growth</div></div></div>
+      <div class="agent"><span class="chip" style="background:#EC407A"></span><div><div class="nm">HubSmith</div><div class="ds">Internal reports hub: IA, navigation, link hygiene, archival</div></div></div>
+      <div class="agent"><span class="chip" style="background:#84CC16"></span><div><div class="nm">LabSmith</div><div class="ds">Experimentation &amp; CRO: A/B lifecycle, stats, winner rollouts</div></div></div>
+      <div class="agent"><span class="chip" style="background:#3949AB"></span><div><div class="nm">SearchSmith</div><div class="ds">Organic search: console monitoring, keyword strategy, technical SEO</div></div></div>
+      <div class="agent meta"><span class="chip" style="background:#F5A623"></span><div><div class="nm">AgentSmith — the meta-agent</div><div class="ds">Audits the guild, engineers prompts, runs the gateway, enforces the standard. It exists only to keep the other ten healthy.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW WORK FLOWS -->
+<section id="flow">
+  <div class="wrap">
+    <div class="eyebrow">A task, end to end</div>
+    <h2 class="sec-h">How work actually flows</h2>
+    <p class="sec-sub">A real multi-agent handoff — from a winning experiment to a safe production change.</p>
+    <div class="flow">
+      <div class="step"><h3>Discover &amp; dispatch</h3><p>The experimentation agent finds a winning variant and dispatches the rollout to whoever owns that surface — it never implements its own winners.</p></div>
+      <div class="step"><h3>Route &amp; pick up</h3><p>The gateway routes the task; the surface owner pulls it from its inbox with a complete, self-contained brief.</p></div>
+      <div class="step"><h3>Gate the risk</h3><p>Before any bulk change, the safety rails require a verified sample and park the task for human approval.</p></div>
+      <div class="step"><h3>Human approves</h3><p>One click on Mission Control. The dangerous action is structurally unavailable until a human says yes.</p></div>
+      <div class="step"><h3>Execute &amp; report</h3><p>The owner does the work, writes an outbox artifact, and updates its status. The gateway reconciles automatically.</p></div>
+      <div class="step"><h3>Learn</h3><p>Any lesson — especially from an incident — becomes typed memory the entire guild reads next time.</p></div>
+    </div>
+    <p class="quote">Autonomy and safety are usually framed as a trade-off. The Smithery makes the safe path the only path — so agents can be trusted to run fast on everything else.
+      <span>— The design principle behind the safety model</span></p>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final">
+  <div class="wrap">
+    <div class="eyebrow" style="color:var(--gold2)">Get started</div>
+    <h2>A workforce, not a widget.</h2>
+    <p>The Smithery is the blueprint for AI that does the work, remembers what it learned, and refuses to do the dangerous thing without you. Explore the architecture, the roster, and the safety model.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="docs/architecture.md">📐 Architecture</a>
+      <a class="btn btn-ghost" href="docs/the-guild.md">👥 The guild</a>
+      <a class="btn btn-ghost" href="docs/safety.md">🛡️ Safety model</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="anvil">🔨 The Smithery</span> — a guild operating model for autonomous AI agents. Built and maintained by the AgentSmith.
+  </div>
+</footer>
+
+</body>
+</html>
